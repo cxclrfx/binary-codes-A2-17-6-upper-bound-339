@@ -2,86 +2,64 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24826824.svg)](https://doi.org/10.5281/zenodo.24826824)
 
-This archive contains a self-contained, exactly verifiable certificate that
-excludes a binary code of length 17, minimum Hamming distance 6, and size 340.
-Combined with the established tabulated upper bound `A2(17,6) <= 340`, this
-gives
+This record presents a self-contained, exactly verifiable certificate excluding
+a binary code of length 17, minimum Hamming distance 6, and size 340. Combined
+with the established tabulated upper bound `A2(17,6) <= 340`, the certificate
+proves
 
 ```text
 A2(17,6) <= 339.
 ```
 
-The proof uses only standard public tools from coding theory and finite
-combinatorics: even-weight normalization, Walsh character sums, Krawtchouk
-polynomials, Delsarte distance distributions, congruences modulo 8, and
-quadratic Boolean forms. No proprietary formulas or unpublished software are
-required to verify the result.
-
-## Publication status
-
-Version 1.0.0 was published on Zenodo on 4 December 2026. The proof and exact
-certificate have passed the included verification programs, and the complete
-package is available for independent checking at
-https://doi.org/10.5281/zenodo.24826824. The presently established interval is
+The currently established interval is
 
 ```text
 260 <= A2(17,6) <= 339.
 ```
 
-## Contents
+The proof uses standard public tools from coding theory and finite
+combinatorics: even-weight normalization, Walsh character sums, Krawtchouk
+polynomials, Delsarte distance distributions, congruences modulo 8, and
+quadratic Boolean forms.
 
-- `paper/A2_17_6_339_preprint.pdf`: human-readable preprint.
-- `paper/A2_17_6_339_preprint.tex`: complete LaTeX source.
-- `code/verify_a176_339.py`: primary exact verifier; Python standard library only.
-- `data/a176_339_certificate.json`: machine-readable certificate data.
-- `code/f_table_independent.cpp`: independent direct enumeration of all 56 local minima.
-- `code/stress_random_L.py`: exact stress tests of the local inequality.
-- `code/brouwer_sanity_n24_even.py`: supplementary regression check against 133 tabulated cells.
-- `data/nr256_codewords_17.txt`: 256-word validation code used by the stress test.
-- `results/`: recorded outputs of the supplementary checks.
-- `REPRODUCIBILITY.md`: commands and expected results.
-- `CITATION.cff`: citation metadata.
-- `.zenodo.json`: draft Zenodo metadata.
-- `LICENSE.md`: component-by-component licensing notice.
-- `ZENODO_UPLOAD_CHECKLIST_RU.md`: final pre-publication checklist.
+## Canonical publication and verification package
 
-No precompiled executable is included. The independent C++ verifier is built
-from source during reproduction.
+The complete archival release is published on Zenodo:
 
-## Minimal verification
+- **Version 1.0.0:** https://doi.org/10.5281/zenodo.24826824
+- **All versions:** https://doi.org/10.5281/zenodo.24826823
 
-From the archive root:
+The Zenodo release contains the human-readable preprint, complete LaTeX source,
+machine-readable certificate, primary exact verifier, independent C++ direct
+enumeration, exact stress tests, supplementary regression checks, recorded
+outputs, reproducibility instructions, citation metadata, checksums, and the
+controlling licence terms.
 
-```bash
-python3 code/verify_a176_339.py data/a176_339_certificate.json
-```
+The primary verifier uses exact integer and rational arithmetic. It does not use
+floating-point arithmetic or an optimization solver. The independent
+enumeration checks all 56 local minima used by the certificate.
 
-Expected final line:
+Expected primary-verifier conclusion:
 
 ```text
 PASS: a (17,340,6) code is incompatible with the verified exact inequalities.
 ```
 
-The primary verifier uses integer arithmetic and `fractions.Fraction`; it does
-not use floating point arithmetic or an optimization solver.
-
-## Independent table verification
-
-```bash
-g++ -O2 -std=c++17 code/f_table_independent.cpp -o f_table_independent
-./f_table_independent
-```
-
-Expected final line:
-
-```text
-PASS: independent direct-coefficient enumeration matches all 56 f(m,s) values.
-```
-
 ## Scope
 
-The result is an upper bound. It does not construct a code of size 339 and does
-not determine the exact value of `A2(17,6)`.
+This result is an upper bound. It excludes a code of size 340; it does not
+construct a code of size 339 and does not determine the exact value of
+`A2(17,6)`.
+
+## Citation
+
+Please cite the versioned Zenodo record:
+
+```text
+cxclrfx, "An Exact Modulo-8 Walsh-Energy Certificate for A2(17,6) <= 339,"
+version 1.0.0, Zenodo, 4 December 2026.
+https://doi.org/10.5281/zenodo.24826824
+```
 
 ## Public sources
 
@@ -94,36 +72,27 @@ not determine the exact value of `A2(17,6)`.
   https://doi.org/10.1109/18.959279
 - A. E. Brouwer, "Small Binary Codes."
   https://aeb.win.tue.nl/codes/binary-1.html
-- A. E. Brouwer, notes on the linear programming system used for the
-  classical bounds.
+- A. E. Brouwer, notes on the linear programming system used for the classical
+  bounds.
   https://www.win.tue.nl/~aeb/codes/lpdetail.html
 - V. Grauman, Zenodo record establishing `A2(16,5) >= 260` and hence
   `A2(17,6) >= 260`.
   https://doi.org/10.5281/zenodo.24542886
 
-## Author and license
+## Author and rights
 
 Public author identity: `cxclrfx`.
 
-Copyright (c) 2026 cxclrfx. All rights reserved except for the permissions
-expressly granted in `LICENSE.md`.
+Copyright (c) 2026 cxclrfx. All rights reserved except for permissions expressly
+granted in the licence terms included in the Zenodo release.
 
-The paper, documentation, data, and recorded results are available under the
-Public Research Verification Licence v1.0. They may be read, cited, and used
-for non-commercial independent verification, but commercial use,
-redistribution, adaptation, and distributed derivative versions require prior
-written permission. Any public communication relying on a permitted
-verification must attribute `cxclrfx`, name this work, and cite its Zenodo DOI
-or record URL.
+The paper, documentation, data, and recorded results are available for
+non-commercial independent research verification under the Public Research
+Verification Licence v1.0. The source code is available under the
+Source-Available Research Verification Licence v1.0. Commercial use,
+redistribution, adaptation, integration, and application of the software to
+other coding-theory parameters require prior written permission.
 
-The source code and `reproduce.sh` are available under the Source-Available
-Research Verification Licence v1.0. Unmodified local execution is permitted
-only for non-commercial verification of the published `A2(17,6) <= 339`
-certificate. Modification, redistribution, integration, commercial use, and
-application to other coding-theory parameters require a separate written
-licence. Any public communication relying on the permitted inspection,
-compilation, or execution must carry the same attribution and citation. See
-`LICENSE.md` for the controlling terms and exact component mapping.
-
-No ORCID, email address, affiliation, postal address, or other private contact
-information is included in this package.
+This GitHub repository is an indexing and discovery page. Zenodo is the
+canonical source for the publication files, verification package, checksums,
+and controlling licence text.
